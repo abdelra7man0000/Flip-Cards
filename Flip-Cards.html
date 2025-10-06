@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Responsive Flip Cards</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        margin: 0;
+        padding: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      /* Grid Layout */
+
+      .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 50px;
+        width: 100%;
+        max-width: 1200px;
+      }
+      /* Card wrapper */
+
+      .card {
+        perspective: 1000px;
+        width: 100%;
+      }
+
+      .card-inner {
+        position: relative;
+        width: 100%;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        min-height: 200px;
+        /* أقل طول */
+      }
+
+      .card:hover .card-inner {
+        transform: rotateY(180deg);
+      }
+      /* Card Faces */
+
+      .card-front,
+      .card-back {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        padding: 20px;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .card-front {
+        background: linear-gradient(135deg, #6366f1, #3b82f6);
+      }
+
+      .card-back {
+        background: linear-gradient(135deg, #ec4899, #f43f5e);
+        transform: rotateY(180deg);
+      }
+      /* Dynamic height fix */
+
+      .card-inner,
+      .card-front,
+      .card-back {
+        height: auto;
+        min-height: 200px;
+      }
+      /* Back face always matches front height */
+
+      .card-front,
+      .card-back {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="cards-container">
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">
+            FRONT <br />
+            (Hover Me)
+          </div>
+          <div class="card-back">
+            BACK <br />
+            Here are some more details that might take up a lot more space than
+            the front.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">Profile Card</div>
+          <div class="card-back">
+            <h3>Ali Ahmed</h3>
+            <p>
+              UI/UX Designer with 5 years of experience in building modern
+              responsive websites and mobile apps. Loves minimalism and clean
+              design.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-front">Product Card</div>
+          <div class="card-back">
+            <h3>Smart Watch</h3>
+            <p>Price: $199</p>
+            <p>
+              Features: Heart Rate Monitor, GPS, Waterproof, 7-Day Battery Life.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
